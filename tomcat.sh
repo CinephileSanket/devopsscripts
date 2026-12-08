@@ -27,11 +27,8 @@ sed -i '\|^[[:space:]]*<Valve className="org.apache.catalina.valves.RemoteAddrVa
 MANAGER_PASSWORD="$(openssl rand -hex 16)"
 TMP_USERS="$(mktemp)"
 awk -v password="${MANAGER_PASSWORD}" '
-  BEGIN {
-    print_roles = 1
-  }
-  /<role[[:space:]]+rolename="manager-gui"\/?>/ { print_roles = 0 }
-  /<role[[:space:]]+rolename="manager-script"\/?>/ { print_roles = 0 }
+  /<role[[:space:]]+rolename="manager-gui"\/?>/ { next }
+  /<role[[:space:]]+rolename="manager-script"\/?>/ { next }
   /<user[[:space:]].*username="tomcat"/ { next }
   /<\/tomcat-users>/ {
     print "  <role rolename=\"manager-gui\"/>"
